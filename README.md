@@ -1,21 +1,27 @@
 # NUX Social Media
 
-Loja responsiva de modelos de artes com categorias, carrosséis de packs, busca, sacola e encomendas pelo WhatsApp. Painel administrativo em /admin.
+Loja responsiva com busca, sacola, categorias, carrosséis, encomendas pelo WhatsApp e painel administrativo.
+
+## Implantação na Vercel
+
+1. Importe este repositório do GitHub na Vercel. Use a raiz do projeto e o preset Other. O arquivo vercel.json define o diretório estático e as rotas da API.
+2. Crie ou selecione um projeto Supabase. No SQL Editor, execute supabase/setup.sql para criar a tabela de catálogo e o bucket privado de imagens.
+3. Em Authentication > Users, crie o usuário administrador com e-mail e senha.
+4. Configure as variáveis de ambiente na Vercel, conforme .env.example:
+   - SUPABASE_URL: URL do projeto.
+   - SUPABASE_PUBLISHABLE_KEY: chave publishable ou anon.
+   - SUPABASE_SERVICE_ROLE_KEY: chave secret ou service_role (somente servidor).
+   - ADMIN_EMAIL: e-mail do administrador criado no Supabase Auth.
+5. Faça Deploy. Acesse /admin e entre com as credenciais criadas.
+
+O catálogo inicial é incluído no projeto. As mudanças publicadas no painel são armazenadas no Supabase, e novas imagens ficam no Storage. A vitrine continua acessível com os 24 produtos originais se o banco ainda não estiver configurado; o painel exige configuração e login para publicar.
 
 ## Estrutura
 
-- `dist/client/`: interface da loja, painel, estilos e imagens.
-- `worker/index.js`: API e controle de acesso do painel.
-- `dist/server/index.js`: Worker compilado, com catálogo inicial.
-- `dist/server/default-catalog.json`: catálogo inicial de 24 produtos.
-- `drizzle/0000_catalog.sql`: criação da tabela de catálogo.
+- dist/client/: interface da loja, painel, estilos, imagens e catálogo inicial.
+- api/: Vercel Functions.
+- server/: lógica de catálogo, autenticação e upload.
+- supabase/setup.sql: estrutura do banco e do Storage.
+- worker/, drizzle/, dist/server/: implementação original para Sites/Cloudflare Workers, mantida para referência.
 
-## Implantação
-
-O projeto foi desenvolvido para Sites com Cloudflare Workers, D1 e R2. Configure a vinculação de assets estáticos como ASSETS (diretório dist/client), o banco D1 como DB e o bucket R2 como BUCKET. Aplique a migração SQL antes de iniciar. Configure ADMIN_EMAIL como segredo com o e-mail do administrador.
-
-O controle de acesso original depende de identidade autenticada fornecida pelo gateway Sites. Para hospedar em outro serviço, implemente autenticação server-side confiável e substitua a leitura do cabeçalho de identidade no Worker. Não exponha o Worker em um ambiente que aceite cabeçalhos de identidade fornecidos diretamente pelo cliente.
-
-Para gerar o Worker a partir do código-fonte, execute `python3 worker/build.py`. Para abrir somente a interface demonstrativa em desenvolvimento, sirva `dist/client` em um servidor HTTP. As alterações do painel precisam dos serviços de backend configurados.
-
-A versão neste repositório inclui as artes e o catálogo inicial presentes no código; as alterações realizadas depois pelo painel ficam no banco do ambiente hospedado.
+Para editar a interface, trabalhe em dist/client. O painel pode ser acessado em /admin ou /admin.html. A Vercel serve os arquivos estáticos de dist/client e utiliza as funções de api/.

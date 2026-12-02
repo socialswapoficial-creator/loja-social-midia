@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "dist/client",
+  "cleanUrls": true,
+  "rewrites": [{"source": "/media/:key", "destination": "/api/media?key=:key"}]
+}

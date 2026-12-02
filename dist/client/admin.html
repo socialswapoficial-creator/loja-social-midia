@@ -7,7 +7,7 @@
 <nav aria-label="Menu administrativo">
 <button data-view="overview" class="active">Visão geral</button><button data-view="products">Produtos</button><button data-view="categories">Categorias</button><button data-view="banners">Banners</button><button data-view="settings">Configurações</button>
 </nav>
-<a class="view-store" href="/" target="_blank" rel="noopener">Abrir vitrine</a>
+<button id="logout" class="view-store" type="button">Sair</button><a class="view-store" href="/" target="_blank" rel="noopener">Abrir vitrine</a>
 </aside>
 <main>
 <header class="topbar"><div><span class="eyebrow">NUX SOCIAL MEDIA</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span id="save-status" role="status">Carregando…</span><button class="primary" id="publish" disabled>Publicar alterações</button></div></header>
@@ -24,5 +24,6 @@
 </main>
 <dialog id="product-editor"><form id="editor-form"><div class="dialog-head"><h2 id="editor-title">Editar produto</h2><button type="button" class="icon" id="close-editor" aria-label="Fechar">×</button></div><div class="editor-grid"><div><h3>Capa do produto</h3><img id="editor-cover" alt="Capa do produto"><label class="upload-button">Selecionar capa<input id="cover-file" type="file" accept="image/jpeg,image/png,image/webp"></label></div><div class="form-panel"><label>Nome do modelo<input id="editor-name" required maxlength="140"></label><label>Categoria<select id="editor-category" required></select></label><div class="prices"><label>Preço atual (R$)<input id="editor-price" type="number" min="0" step=".01" required></label><label>Preço anterior (R$)<input id="editor-old" type="number" min="0" step=".01" required></label></div></div></div><h3>Imagens do carrossel</h3><p class="muted">Adicione, remova e reordene as artes que aparecem ao abrir o modelo.</p><div class="gallery-grid" id="editor-gallery"></div><label class="upload-button">+ Adicionar imagens<input id="gallery-file" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p id="editor-error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" id="cancel-editor">Cancelar</button><button class="primary" type="submit">Salvar produto</button></div></form></dialog>
 <dialog id="category-editor"><form id="category-form"><div class="dialog-head"><h2>Categoria</h2><button type="button" class="icon" id="close-category" aria-label="Fechar">×</button></div><label>Nome da categoria<input id="category-name" required maxlength="50"></label><label class="upload-button">Trocar imagem<input id="category-file" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="category-icon" alt="Ícone da categoria"><div class="dialog-actions"><button class="primary" type="submit">Salvar categoria</button></div></form></dialog>
-<script src="/admin.js" defer></script>
+<dialog id="login-dialog"><form id="login-form" class="form-panel"><h2>Acesso à administração</h2><label>E-mail<input id="login-email" type="email" required autocomplete="username"></label><label>Senha<input id="login-password" type="password" required autocomplete="current-password"></label><p id="login-error" role="alert"></p><button class="primary" type="submit">Entrar</button><a class="secondary" href="/">Voltar à vitrine</a></form></dialog>
+<script src="/admin.js?v=vercel" defer></script>
 </body></html>

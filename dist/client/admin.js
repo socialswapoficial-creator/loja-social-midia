@@ -6,7 +6,7 @@ function showError(message){$('error').textContent=message;$('error').hidden=!me
 async function api(url,options){
   const r=await fetch(url,options);
   const data=await r.json();
-  if(!r.ok) throw new Error(data.error || 'Não foi possível concluir a operação.');
+  if(!r.ok) {const error=new Error(data.error || 'Não foi possível concluir a operação.');error.status=r.status;throw error}
   return data;
 }
 function status(){
@@ -162,7 +162,43 @@ $('publish').onclick=async()=>{
   finally{busy--;status()}
 };
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
-(async()=>{
-  try{const result=await api('/api/admin/catalog');state=result.state;revision=result.revision;render()}
-  catch(e){showError(e.message);$('save-status').textContent='Painel indisponível';document.querySelectorAll('main button, main input, main select, main textarea').forEach(el=>el.disabled=true)}
-})();
+const loginDialog=$('login-dialog');
+loginDialog.addEventListener('cancel',event=>event.preventDefault());
+function lock(locked){
+  document.querySelector('main').inert=locked;
+  document.querySelector('.sidebar').inert=locked;
+}
+async function loadAdmin(){
+  lock(true);
+  try{
+    const result=await api('/api/admin/catalog');
+    state=result.state;revision=result.revision;render();
+    lock(false);
+    if(loginDialog.open)loginDialog.close();
+  }catch(error){
+    if(error.status===401 || error.status===403){
+      $('save-status').textContent='Faça login';
+      if(!loginDialog.open)loginDialog.showModal();
+    }else{
+      showError(error.message);$('save-status').textContent='Painel indisponível';
+      lock(false);
+      document.querySelectorAll('main button, main input, main select, main textarea').forEach(el=>el.disabled=true);
+    }
+  }
+}
+$('login-form').onsubmit=async event=>{
+  event.preventDefault();
+  const button=event.submitter;button.disabled=true;
+  $('login-error').textContent='';
+  try{
+    await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('login-email').value,password:$('login-password').value})});
+    $('login-password').value='';
+    await loadAdmin();
+  }catch(error){$('login-error').textContent=error.message}
+  finally{button.disabled=false}
+};
+$('logout').onclick=async()=>{
+  if(dirty&&!confirm('Sair sem publicar as alterações?'))return;
+  try{await api('/api/admin/logout',{method:'POST'});dirty=false;location.reload()}catch(error){showError(error.message)}
+};
+loadAdmin();
