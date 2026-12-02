@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Confira as artes para redes sociais da NUX.">
+<title>NUX | Loja Social Media</title>
+<link rel="stylesheet" href="store-carousel.css?v=admin">
+<body>
+<header class="shell store-header">
+<div class="header-actions">
+<button id="search-toggle" class="header-action" aria-label="Buscar produtos" aria-controls="store-search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+<a class="header-action support" href="https://wa.me/5581995889773" aria-label="Suporte pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v7a3 3 0 0 1-3 3h-4"/><path d="M4 12h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"/></svg></a>
+<button id="bag" class="header-action bag" aria-label="Abrir sacola"><span id="count" hidden></span></button>
+</div>
+</header>
+<form id="store-search" class="shell store-search" role="search" hidden>
+<label class="sr" for="search-input">Buscar produtos</label>
+<input id="search-input" type="search" placeholder="Buscar produtos" autocomplete="off">
+<button type="submit">Buscar</button>
+</form>
+<main class="shell">
+<h1 class="sr">Social Media para sua empresa</h1>
+<a class="hero" href="#catalogo" aria-label="Social Mídia para todo o Brasil. Ver catálogo">
+<img src="assets/hero-brasil-desktop.webp" alt="" width="1536" height="857">
+</a>
+<section id="catalogo" aria-label="Catálogo">
+<nav aria-label="Categorias">
+<button data-category="Futebol" aria-pressed="true">Futebol<span aria-hidden="true"><img src="assets/categoria-futebol.webp" alt="" width="42" height="42"></span></button>
+<button data-category="Automóveis" aria-pressed="false">Automóveis<span aria-hidden="true"><img src="assets/categoria-automoveis.webp" alt="" width="42" height="42"></span></button>
+<button data-category="Delivery" aria-pressed="false">Delivery<span aria-hidden="true"><img src="assets/categoria-delivery.webp" alt="" width="42" height="42"></span></button>
+<button data-category="Social mídia pessoal" aria-pressed="false">Social mídia pessoal<span aria-hidden="true">▧</span></button>
+<button data-category="iPhone" aria-pressed="false">iPhone<span aria-hidden="true"><img src="assets/categoria-iphone.webp" alt="" width="42" height="42"></span></button>
+<button data-category="Educacional" aria-pressed="false">Educacional<span aria-hidden="true">🎓</span></button>
+</nav>
+<div class="showcase-intro"><h2>Vitrine de demonstração</h2><p>Escolha um modelo e encomende uma arte personalizada para sua marca. Os preços indicam o valor da criação em cada estilo.</p></div>
+<div id="products" class="products" data-product-category="Futebol">
+<article><img src="assets/gol.webp" alt="Arte esportiva em amarelo e preto com a palavra Goal"><div class="product-info"><h2>Post de gol</h2><div class="product-offer"><del aria-label="Preço anterior de 100 reais">R$ 100,00</del><span class="discount"><strong>75%</strong><span>OFF</span></span></div><strong>R$ 25,00</strong><button class="buy" data-add="gol">Ver modelo</button></div></article>
+<article><img src="assets/individual.jpg" alt="Arte de convocação com jogador usando a camisa da seleção brasileira"><div class="product-info"><h2>Arte individual</h2><div class="product-offer"><del aria-label="Preço anterior de 150 reais">R$ 150,00</del><span class="discount"><strong>33%</strong><span>OFF</span></span></div><strong>R$ 100,00</strong><button class="buy" data-add="individual">Ver modelo</button></div></article>
+<article><img src="assets/dia-de-jogo.jpg" alt="Arte Next Match com jogador do Sporting" loading="lazy"><div class="product-info"><h2>Dia de jogo</h2><div class="product-offer"><del aria-label="Preço anterior de 100 reais">R$ 100,00</del><span class="discount"><strong>50%</strong><span>OFF</span></span></div><strong>R$ 50,00</strong><button class="buy" data-add="dia-de-jogo">Ver modelo</button></div></article>
+<article><img src="assets/contratado.webp" alt="Anúncio da contratação de Riquelme pelo Beira Rio" loading="lazy"><div class="product-info"><h2>Contratado</h2><div class="product-offer"><del aria-label="Preço anterior de 100 reais">R$ 100,00</del><span class="discount"><strong>60%</strong><span>OFF</span></span></div><strong>R$ 40,00</strong><button class="buy" data-add="contratado">Ver modelo</button></div></article>
+<article><img src="assets/escalacao.jpg" alt="Arte azul com a escalação do Aymorés" loading="lazy"><div class="product-info"><h2>Escalação</h2><div class="product-offer"><del aria-label="Preço anterior de 150 reais">R$ 150,00</del><span class="discount"><strong>66%</strong><span>OFF</span></span></div><strong>R$ 50,00</strong><button class="buy" data-add="escalacao">Ver modelo</button></div></article>
+<article><img src="assets/pos-jogo.webp" alt="Arte verde e branca com jogador do Panathinaikos" loading="lazy"><div class="product-info"><h2>Pós-jogo</h2><div class="product-offer"><del aria-label="Preço anterior de 150 reais">R$ 150,00</del><span class="discount"><strong>53%</strong><span>OFF</span></span></div><strong>R$ 70,00</strong><button class="buy" data-add="pos-jogo">Ver modelo</button></div></article>
+</div>
+<div class="products" data-product-category="Automóveis" hidden>
+<article><img src="assets/pack-apresentacao.jpg" alt="Mosaico azul com artes de divulgação de automóveis" loading="lazy"><div class="product-info"><h2>Pack de apresentação</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="pack-apresentacao">Ver modelo</button></div></article>
+<article><img src="assets/pack-localiza.jpg" alt="Artes verdes de locação de veículos" loading="lazy"><div class="product-info"><h2>Posts para locadora</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="pack-localiza">Ver modelo</button></div></article>
+<article><img src="assets/pack-taxi.jpg" alt="Artes verdes de transporte e táxi" loading="lazy"><div class="product-info"><h2>Posts para táxi</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="pack-taxi">Ver modelo</button></div></article>
+<article><img src="assets/pack-pneus.jpg" alt="Artes para loja de pneus" loading="lazy"><div class="product-info"><h2>Posts para loja de pneus</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="pack-pneus">Ver modelo</button></div></article>
+<article><img src="assets/pack-vermelho.jpg" alt="Artes automotivas em vermelho e preto" loading="lazy"><div class="product-info"><h2>Posts automotivos</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="pack-vermelho">Ver modelo</button></div></article>
+</div>
+<div class="products" data-product-category="Delivery" hidden>
+<article><img src="assets/hamburgueria.jpg" alt="Capa com artes de divulgação para hamburgueria" loading="lazy"><div class="product-info"><h2>Pack de apresentação de hamburgueria</h2><div class="product-offer"><del aria-label="Preço anterior de 850 reais">R$ 850,00</del><span class="discount"><strong>58%</strong><span>OFF</span></span></div><strong>R$ 350,00</strong><button class="buy" data-add="hamburgueria">Ver modelo</button></div></article>
+<article><img src="assets/super-sauce-pt.webp" alt="Capa de Pack de hamburgueria Super Sauce" loading="lazy"><div class="product-info"><h2>Pack de hamburgueria Super Sauce</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="super-sauce">Ver modelo</button></div></article>
+<article><img src="assets/bunzy-pt.webp" alt="Capa de Pack de hamburgueria Bunzy" loading="lazy"><div class="product-info"><h2>Pack de hamburgueria Bunzy</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="bunzy">Ver modelo</button></div></article>
+<article><img src="assets/tonys-pt.webp" alt="Capa do pack de hamburgueria tony’s" loading="lazy"><div class="product-info"><h2>Pack de hamburgueria Tony’s</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="tonys">Ver modelo</button></div></article>
+<article><img src="assets/acaiteria-pt.webp" alt="Capa do pack de posts para açaiteria" loading="lazy"><div class="product-info"><h2>Pack de posts para açaiteria</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="acaiteria">Ver modelo</button></div></article>
+</div>
+<div class="products" data-product-category="iPhone" hidden>
+<article><img src="assets/iphone-velotech.webp" alt="Pack de tecnologia Velotech" loading="lazy"><div class="product-info"><h2>Pack de tecnologia Velotech</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="iphone-velotech">Ver modelo</button></div></article>
+<article><img src="assets/iphone-acessorios.webp" alt="Pack de acessórios para iPhone" loading="lazy"><div class="product-info"><h2>Pack de acessórios para iPhone</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="iphone-acessorios">Ver modelo</button></div></article>
+<article><img src="assets/iphone-vitrine.webp" alt="Pack de divulgação de iPhone" loading="lazy"><div class="product-info"><h2>Pack de divulgação de iPhone</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="iphone-vitrine">Ver modelo</button></div></article>
+<article><img src="assets/iphone-promocional.webp" alt="Pack promocional de iPhone" loading="lazy"><div class="product-info"><h2>Pack promocional de iPhone</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="iphone-promocional">Ver modelo</button></div></article>
+</div>
+<div class="products" data-product-category="Educacional" hidden>
+<article><img src="assets/educacao-colegio.webp" alt="Pack para colégios" loading="lazy"><div class="product-info"><h2>Pack para colégios</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="educacao-colegio">Ver modelo</button></div></article>
+<article><img src="assets/educacao-matriculas.webp" alt="Pack de matrículas escolares" loading="lazy"><div class="product-info"><h2>Pack de matrículas escolares</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="educacao-matriculas">Ver modelo</button></div></article>
+<article><img src="assets/educacao-cursos.webp" alt="Pack de divulgação de cursos" loading="lazy"><div class="product-info"><h2>Pack de divulgação de cursos</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="educacao-cursos">Ver modelo</button></div></article>
+<article><img src="assets/educacao-academico.webp" alt="Pack de serviços educacionais" loading="lazy"><div class="product-info"><h2>Pack de serviços educacionais</h2><div class="product-offer"><del aria-label="Preço anterior de 550 reais">R$ 550,00</del><span class="discount"><strong>54%</strong><span>OFF</span></span></div><strong>R$ 250,00</strong><button class="buy" data-add="educacao-academico">Ver modelo</button></div></article>
+</div>
+<p id="empty" role="status" hidden></p>
+</section>
+</main>
+<dialog id="cart" aria-labelledby="cart-title">
+<div class="cart-head"><h2 id="cart-title">Sua sacola</h2><form method="dialog"><button class="close" aria-label="Fechar sacola">×</button></form></div>
+<div id="items"></div>
+<p id="total"></p>
+</dialog>
+<dialog id="product-detail" aria-labelledby="detail-title">
+<header class="detail-header">
+<h2 id="detail-title"></h2>
+<form method="dialog"><button class="close" aria-label="Fechar detalhes">×</button></form>
+</header>
+<div class="detail-body">
+<img id="detail-cover" alt="">
+<section id="detail-gallery" aria-labelledby="gallery-title" hidden>
+<h3 id="gallery-title">Artes do pack</h3>
+<ol id="detail-images"></ol>
+</section>
+<div class="detail-price"><del id="detail-old-price"></del><strong id="detail-price"></strong></div>
+<a id="detail-buy" class="buy" href="https://wa.me/">Encomendar pelo WhatsApp</a>
+<button id="detail-save" class="save-product">Adicionar à sacola</button>
+</div>
+</dialog>
+<script src="catalog-loader.js"></script>
+
+</body>
+</html>

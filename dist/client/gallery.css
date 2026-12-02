@@ -1,0 +1,49 @@
+:root{color-scheme:dark;font-family:"Arial",sans-serif;background:#100c06;color:#fff5db}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse 90% 48% at 2% 0%,#ffda00 0%,#e69800 28%,#5c3503 64%,transparent 100%),radial-gradient(ellipse 85% 35% at 34% 85%,#5c3503,transparent 90%),#110c06}
+a{color:inherit}
+.hero{text-align:center;padding:clamp(3.5rem,7vw,7rem) 1rem clamp(3rem,6vw,6rem)}
+.wordmark{display:inline-block;font-size:clamp(2rem,4vw,3.55rem);font-weight:900;letter-spacing:-.09em;font-style:italic;text-shadow:0 .16em .35em #3c2405}
+h1{font-size:clamp(3rem,9vw,9rem);line-height:.83;letter-spacing:-.075em;margin:.28em 0 .36em;font-weight:900;text-shadow:0 .035em #d1a356,0 .09em .14em #241303a6,0 0 .25em #ffcb3e80}
+.pill{display:inline-flex;align-items:center;gap:.75em;border-radius:6px 28px 6px 28px;padding:.48em 1.2em;color:#241302;background:#ffcc00;border:1px solid #fff29a;box-shadow:0 0 30px #ffbd00a6,inset 0 0 12px #fff18b;text-decoration:none;font-size:clamp(1rem,2.7vw,1.9rem);font-weight:700}
+.gallery{position:relative;overflow:clip;max-width:1550px;margin:auto;padding:1.3rem clamp(1rem,3vw,3.3rem) 2.5rem;scroll-margin-top:12px}
+.row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,42px);padding-inline:3%}
+.row-secondary{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(14px,2.8vw,44px);padding-inline:0;transform:translateX(-1%)}
+.card{position:relative;display:block;isolation:isolate;border-radius:clamp(12px,2.35vw,34px);overflow:hidden;border:1px solid #ffd975;box-shadow:0 15px 34px #0008,0 0 13px #ffad003b;transform:rotate(-8deg);transition:transform .22s,box-shadow .22s;background:#201408}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-3deg) scale(1.03);box-shadow:0 15px 34px #000b,0 0 25px #ffbf0070;z-index:1}
+.spark{position:absolute;line-height:1;color:#ffedb5;text-shadow:0 0 13px #ffc400;font-size:clamp(12px,2vw,28px);pointer-events:none}
+.spark-one{top:0;left:27%}.spark-two{top:3px;right:26%}.spark-three{top:0;left:51%;color:#ffc800}
+footer{text-align:center;padding:1.25rem 0 2.7rem}
+footer a{font-weight:900;letter-spacing:.06em;text-decoration:none}
+footer span{color:#ffcc00;margin-left:.3em}
+:focus-visible{outline:3px solid #ffdd55;outline-offset:4px}
+dialog{background:#171105;color:#fff5db;border:1px solid #8d682b;border-radius:18px;padding:0;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:#070502dc}
+body:has(dialog[open]){overflow:hidden}
+.viewer{position:relative;padding:10px}
+.art{display:block;max-height:calc(100dvh - 102px);max-width:min(78vw,750px);width:auto;height:auto;margin:auto;border-radius:10px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+.controls p{margin:0;text-align:center}
+button{font:inherit;cursor:pointer;color:#fff5db;background:#2d210c;border:1px solid #a37a27;border-radius:50%;width:44px;height:44px;font-size:1.6rem}
+.close{position:absolute;top:16px;right:16px;background:#170f06ed}
+@media(max-width:650px){
+  body{background:radial-gradient(ellipse 140% 36% at 0 0,#ffda00,#ab6504 49%,transparent 95%),#120c05}
+  .gallery{padding:1rem 5px 1.6rem}
+  .row,.row-secondary{gap:clamp(5px,2vw,13px)}
+  .row-secondary{margin-top:clamp(11px,3.6vw,24px)}
+  .card{border-radius:clamp(7px,2.6vw,16px)}
+  .art{max-width:calc(100vw - 48px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .track{display:flex;width:200%;animation:gallery-slide 28s linear infinite}
+  .track + .track{margin-top:clamp(11px,2.8vw,44px);animation-duration:34s;animation-direction:reverse}
+  .track .row{flex:0 0 50%;padding-inline:clamp(4px,1.1vw,18px);margin:0;transform:none}
+}
+@keyframes gallery-slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .track .row[aria-hidden="true"]{display:none}
+}

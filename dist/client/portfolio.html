@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171004">
+<meta name="description" content="Explore os trabalhos de design para redes sociais da NUX.">
+<title>Social Media Designs | NUX</title>
+<link rel="stylesheet" href="gallery.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <span class="wordmark">NUX</span>
+    <h1>Social Media<br>Designs</h1>
+    <a class="pill" href="#artes">Portfólio NUX <span aria-hidden="true">↓</span></a>
+  </header>
+  <section id="artes" class="gallery" aria-label="Artes do portfólio">
+    <span class="spark spark-one" aria-hidden="true">✦</span>
+    <span class="spark spark-two" aria-hidden="true">✦</span>
+    <span class="spark spark-three" aria-hidden="true">●</span>
+    <div class="row">
+      <a class="card" href="artes/1.webp" aria-label="Ampliar Hambúrguer"><img src="artes/1.webp" alt="Hambúrguer" width="400" height="500"></a>
+      <a class="card" href="artes/2.webp" aria-label="Ampliar Sabor delicioso"><img src="artes/2.webp" alt="Sabor delicioso" width="400" height="500"></a>
+      <a class="card" href="artes/3.webp" aria-label="Ampliar Supremo Burguer"><img src="artes/3.webp" alt="Supremo Burguer" width="400" height="500"></a>
+      <a class="card" href="artes/4.webp" aria-label="Ampliar Sabor que mata a sua fome"><img src="artes/4.webp" alt="Sabor que mata a sua fome" width="400" height="500"></a>
+    </div>
+    <div class="row row-secondary">
+      <a class="card" href="artes/5.webp" aria-label="Ampliar Hoje é dia de hambúrguer"><img src="artes/5.webp" alt="Hoje é dia de hambúrguer" width="400" height="500"></a>
+      <a class="card" href="artes/6.webp" aria-label="Ampliar Quer dirigir um elétrico?"><img src="artes/6.webp" alt="Quer dirigir um elétrico?" width="400" height="500"></a>
+      <a class="card" href="artes/7.webp" aria-label="Ampliar Premium Burger"><img src="artes/7.webp" alt="Premium Burger" width="400" height="500"></a>
+      <a class="card" href="artes/8.webp" aria-label="Ampliar De volta ao jogo"><img src="artes/8.webp" alt="De volta ao jogo" width="400" height="500"></a>
+      <a class="card" href="artes/9.webp" aria-label="Ampliar Black Friday"><img src="artes/9.webp" alt="Black Friday" width="400" height="500"></a>
+    </div>
+  </section>
+</main>
+<footer><a href="#" aria-label="NUX, voltar ao topo">NUX <span aria-hidden="true">↑</span></a></footer>
+<dialog aria-labelledby="art-title">
+  <div class="viewer">
+    <form method="dialog"><button class="close" aria-label="Fechar" autofocus>×</button></form>
+    <img class="art" alt="">
+    <div class="controls">
+      <button class="previous" type="button" aria-label="Arte anterior">‹</button>
+      <p id="art-title" aria-live="polite"></p>
+      <button class="next" type="button" aria-label="Próxima arte">›</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
